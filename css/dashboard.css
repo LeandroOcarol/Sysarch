@@ -1,0 +1,699 @@
+.dashboard-container,
+.admin-home-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 0.8rem 0.9rem;
+    max-width: 1180px;
+    margin: 0.6rem auto;
+}
+
+/* Home-specific layout: force single column container and a top 3-column grid */
+.dashboard-container.home-layout {
+    grid-template-columns: 1fr;
+}
+
+.home-top-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+@media (max-width: 1080px) {
+    .home-top-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dashboard-panel,
+.admin-panel {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
+    backdrop-filter: blur(16px);
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+}
+
+.panel-header {
+    background: rgba(139, 92, 246, 0.16);
+    color: #ffffff;
+    font-size: 0.98rem;
+    font-weight: 700;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+}
+
+.panel-body {
+    padding: 0.75rem 1rem 1rem;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Compact admin home layout adjustments */
+.admin-home-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    row-gap: 0.25rem;
+    max-width: 1180px;
+    margin: 0.6rem auto;
+    padding: 0.6rem;
+    align-items: start;
+}
+
+.admin-stat-grid {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+    margin-bottom: 8px;
+    max-width: 980px;
+    width: min(980px, 100%);
+    justify-self: center;
+    margin: 0 auto;
+}
+
+.admin-announcements-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    margin-top: 0;
+}
+
+.admin-home-container > .admin-panel {
+    min-width: 0;
+}
+
+#new-announcement-panel,
+#posted-announcement-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 980px) {
+    .admin-home-container {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stat-grid {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 980px) {
+    .admin-announcements-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-stat-grid .admin-panel {
+    flex: 0 0 220px; /* fixed compact width per stat */
+    border-radius: 14px;
+}
+
+.stat-value {
+    font-size: 20px; /* smaller stat numbers */
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Make announcements panel scroll internally if content is large */
+#announcement-panel .panel-body {
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    padding: 0.75rem;
+}
+
+/* Reduce avatar sizes used elsewhere to avoid tall pages */
+.student-avatar img {
+    width: 140px;
+    height: 140px;
+}
+
+.student-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.student-info p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.student-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.student-avatar img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.home-top-grid .dashboard-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.home-top-grid .dashboard-panel .panel-body {
+    flex: 1;
+    min-height: 0;
+}
+
+.announcement-body,
+.rules-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-height: 220px;
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+.announcement-body hr,
+.rules-body hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.announcement-meta,
+.posted-meta {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.announcement-content,
+.posted-content {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.55;
+}
+
+.rules-body {
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.rules-body p,
+.rules-body li {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.74);
+    line-height: 1.45;
+}
+
+.rules-sublist {
+    list-style: disc;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+}
+
+.rules-institution {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.rules-intro {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.rules-section-title {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 0.98rem;
+    margin-top: 0.8rem;
+}
+
+.rules-sublist {
+    list-style: disc;
+    padding-left: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.rules-sublist li {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.full-width-content {
+    width: min(96%, 1180px);
+    margin: 1.25rem auto;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 1.4rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.table-controls-top,
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.controls-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.btn-add,
+.btn-reset {
+    padding: 0.85rem 1.2rem;
+    border: none;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-add {
+    background-color: var(--accent-purple);
+}
+
+.btn-add:hover {
+    background-color: #7b3be6;
+}
+
+.btn-reset {
+    background-color: #cc0033;
+}
+
+.btn-reset:hover {
+    background-color: #aa0022;
+}
+
+.table-meta-row,
+.search-control,
+.entries-control {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.entries-control select,
+.search-control input {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+}
+
+.entries-control select option,
+.search-control input::placeholder {
+    color: rgba(248, 248, 255, 0.54);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.25rem;
+    color: #ffffff;
+}
+
+.data-table th,
+.data-table td {
+    padding: 1rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+}
+
+.data-table th {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.data-table tbody tr {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.data-table tbody tr:hover {
+    background: rgba(139, 92, 246, 0.14);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(139, 92, 246, 0.16);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-students .btn-edit,
+.admin-students .btn-delete,
+.admin-students .btn-sitin {
+    padding: 0.65rem 0.95rem;
+    border-radius: 14px;
+    border: none;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.admin-students .btn-sitin {
+    background-color: rgba(139, 92, 246, 0.18);
+    color: #f8f8ff;
+}
+
+.admin-students .btn-sitin:hover {
+    background-color: rgba(139, 92, 246, 0.3);
+    transform: translateY(-1px);
+}
+
+.admin-students .btn-edit {
+    background-color: rgba(37, 99, 235, 0.85);
+}
+
+.admin-students .btn-edit:hover {
+    background-color: rgba(29, 78, 216, 1);
+}
+
+.admin-students .btn-delete {
+    background-color: rgba(220, 38, 38, 0.85);
+}
+
+.admin-students .btn-delete:hover {
+    background-color: rgba(185, 28, 28, 1);
+}
+
+.action-cell {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.table-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.table-info {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.pagination {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+}
+
+.pagination-btn {
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    transition: 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: rgba(139, 92, 246, 0.3);
+    border-color: rgba(139, 92, 246, 0.55);
+}
+
+.pagination-btn.active {
+    background: var(--accent-purple);
+    border-color: var(--accent-purple);
+    font-weight: 700;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.no-data {
+    color: rgba(255, 255, 255, 0.55);
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.announcement-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.announce-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.75);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.announce-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 1rem 1rem;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.announce-textarea:focus {
+    border-color: rgba(139, 92, 246, 0.8);
+    box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.12);
+}
+
+.btn-announce {
+    align-self: flex-start;
+    padding: 0.95rem 1.4rem;
+    background-color: #16a34a;
+    border: none;
+    border-radius: 999px;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-announce:hover {
+    background-color: #15803d;
+}
+
+.btn-signout,
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    border: none;
+    background: rgba(139, 92, 246, 0.18);
+    color: #ffffff;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Reservation action buttons (student view) */
+.btn-action {
+    padding: 0.45rem 0.7rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.06);
+}
+
+.btn-action.btn-edit {
+    border-color: rgba(59,130,246,0.25);
+    color: rgba(59,130,246,1);
+    background: rgba(59,130,246,0.06);
+}
+
+.btn-action.btn-cancel {
+    border-color: rgba(220,38,38,0.18);
+    color: rgba(220,38,38,1);
+    background: rgba(220,38,38,0.04);
+}
+
+/* Admin reservation action buttons */
+.btn-approve,
+.btn-reject {
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.btn-approve {
+    background: linear-gradient(90deg, rgba(34,197,94,0.12), rgba(34,197,94,0.08));
+    color: #10b981;
+    border-color: rgba(34,197,94,0.18);
+}
+
+.btn-approve:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(16,185,129,0.08);
+}
+
+.btn-reject {
+    background: linear-gradient(90deg, rgba(220,38,38,0.08), rgba(220,38,38,0.04));
+    color: #ef4444;
+    border-color: rgba(220,38,38,0.18);
+}
+
+.btn-reject:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(239,68,68,0.06);
+}
+
+.btn-signout:hover,
+.btn-logout:hover {
+    background: rgba(139, 92, 246, 0.3);
+    transform: translateY(-1px);
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.status-pill.active {
+    background: rgba(34, 197, 94, 0.18);
+    color: #d9f99d;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.status-pill.completed {
+    background: rgba(139, 92, 246, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.posted-header {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.posted-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.posted-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 1rem;
+}
+
+.posted-meta {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.6rem;
+}
+
+.posted-content {
+    font-size: 0.93rem;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.7;
+}
+
+.no-announce {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-style: italic;
+}
+
+@media (max-width: 1080px) {
+    .dashboard-container,
+    .admin-home-container {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 720px) {
+    .table-controls-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls-left {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
