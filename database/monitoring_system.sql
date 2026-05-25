@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3307
--- Generation Time: May 19, 2026 at 08:10 PM
+-- Host: 127.0.0.1
+-- Generation Time: May 25, 2026 at 11:56 AM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- PHP Version: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -60,9 +60,9 @@ CREATE TABLE `announcements` (
 --
 
 INSERT INTO `announcements` (`id`, `posted_by`, `content`, `created_at`) VALUES
-(1, 'CCS Admin', 'Hello USers', '2026-04-24 11:22:21'),
-(2, 'CCS Admin', 'Hello Good Noon Users', '2026-04-24 11:26:16'),
-(3, 'CCS Admin', 'Hiii', '2026-05-20 00:56:24');
+(1, 'CCS Admin', 'Hello New Students!!', '2026-05-25 17:00:31'),
+(2, 'CCS Admin', 'Goodluck to your Final Exams so study well', '2026-05-25 17:00:41'),
+(3, 'CCS Admin', 'Good PM Users', '2026-05-25 17:45:10');
 
 -- --------------------------------------------------------
 
@@ -84,7 +84,9 @@ CREATE TABLE `feedback` (
 --
 
 INSERT INTO `feedback` (`id`, `sit_in_id`, `user_id`, `rating`, `message`, `created_at`) VALUES
-(1, 6, 23798606, 5, 'sdasdw', '2026-05-19 17:38:12');
+(1, 18, 2312345, 2, 'Lag ang pc :(', '2026-05-25 16:59:39'),
+(2, 21, 2354321, 4, 'Nays ang vibes', '2026-05-25 17:00:10'),
+(3, 25, 23798606, 2, 'Lasg ang pc', '2026-05-25 17:47:22');
 
 -- --------------------------------------------------------
 
@@ -105,9 +107,12 @@ CREATE TABLE `labs` (
 --
 
 INSERT INTO `labs` (`id`, `lab_number`, `capacity`, `status`, `created_at`) VALUES
-(2, '525', 30, 'ACTIVE', '2026-05-19 16:03:39'),
-(3, '526', 30, 'ACTIVE', '2026-05-19 16:52:18'),
-(4, '524', 20, 'ACTIVE', '2026-05-19 16:52:26');
+(1, '524', 30, 'ACTIVE', '2026-05-25 16:25:05'),
+(2, '528', 30, 'ACTIVE', '2026-05-25 16:25:17'),
+(3, '526', 30, 'ACTIVE', '2026-05-25 16:25:32'),
+(4, '530', 30, 'ACTIVE', '2026-05-25 16:25:45'),
+(5, '542', 30, 'ACTIVE', '2026-05-25 16:25:54'),
+(6, '544', 30, 'ACTIVE', '2026-05-25 16:26:02');
 
 -- --------------------------------------------------------
 
@@ -128,86 +133,186 @@ CREATE TABLE `lab_pcs` (
 --
 
 INSERT INTO `lab_pcs` (`id`, `lab_number`, `pc_number`, `status`, `created_at`) VALUES
-(1, '525', '01', 'AVAILABLE', '2026-05-19 16:03:39'),
-(2, '525', '02', 'AVAILABLE', '2026-05-19 16:03:39'),
-(3, '525', '03', 'AVAILABLE', '2026-05-19 16:03:39'),
-(4, '525', '04', 'AVAILABLE', '2026-05-19 16:03:39'),
-(5, '525', '05', 'AVAILABLE', '2026-05-19 16:03:39'),
-(6, '525', '06', 'AVAILABLE', '2026-05-19 16:03:39'),
-(7, '525', '07', 'AVAILABLE', '2026-05-19 16:03:39'),
-(8, '525', '08', 'AVAILABLE', '2026-05-19 16:03:39'),
-(9, '525', '09', 'AVAILABLE', '2026-05-19 16:03:39'),
-(10, '525', '10', 'AVAILABLE', '2026-05-19 16:03:39'),
-(11, '525', '11', 'AVAILABLE', '2026-05-19 16:03:39'),
-(12, '525', '12', 'AVAILABLE', '2026-05-19 16:03:39'),
-(13, '525', '13', 'AVAILABLE', '2026-05-19 16:03:39'),
-(14, '525', '14', 'AVAILABLE', '2026-05-19 16:03:39'),
-(15, '525', '15', 'AVAILABLE', '2026-05-19 16:03:39'),
-(16, '525', '16', 'AVAILABLE', '2026-05-19 16:03:39'),
-(17, '525', '17', 'AVAILABLE', '2026-05-19 16:03:39'),
-(18, '525', '18', 'AVAILABLE', '2026-05-19 16:03:39'),
-(19, '525', '19', 'AVAILABLE', '2026-05-19 16:03:39'),
-(20, '525', '20', 'AVAILABLE', '2026-05-19 16:03:39'),
-(43, '525', '21', 'AVAILABLE', '2026-05-19 16:51:59'),
-(44, '525', '22', 'AVAILABLE', '2026-05-19 16:51:59'),
-(45, '525', '23', 'AVAILABLE', '2026-05-19 16:51:59'),
-(46, '525', '24', 'AVAILABLE', '2026-05-19 16:51:59'),
-(47, '525', '25', 'AVAILABLE', '2026-05-19 16:51:59'),
-(48, '525', '26', 'AVAILABLE', '2026-05-19 16:51:59'),
-(49, '525', '27', 'AVAILABLE', '2026-05-19 16:51:59'),
-(50, '525', '28', 'AVAILABLE', '2026-05-19 16:51:59'),
-(51, '525', '29', 'AVAILABLE', '2026-05-19 16:51:59'),
-(52, '525', '30', 'AVAILABLE', '2026-05-19 16:51:59'),
-(53, '526', '01', 'AVAILABLE', '2026-05-19 16:52:18'),
-(54, '526', '02', 'AVAILABLE', '2026-05-19 16:52:18'),
-(55, '526', '03', 'AVAILABLE', '2026-05-19 16:52:18'),
-(56, '526', '04', 'AVAILABLE', '2026-05-19 16:52:18'),
-(57, '526', '05', 'AVAILABLE', '2026-05-19 16:52:18'),
-(58, '526', '06', 'AVAILABLE', '2026-05-19 16:52:18'),
-(59, '526', '07', 'AVAILABLE', '2026-05-19 16:52:18'),
-(60, '526', '08', 'AVAILABLE', '2026-05-19 16:52:18'),
-(61, '526', '09', 'AVAILABLE', '2026-05-19 16:52:18'),
-(62, '526', '10', 'AVAILABLE', '2026-05-19 16:52:18'),
-(63, '526', '11', 'AVAILABLE', '2026-05-19 16:52:18'),
-(64, '526', '12', 'AVAILABLE', '2026-05-19 16:52:18'),
-(65, '526', '13', 'AVAILABLE', '2026-05-19 16:52:18'),
-(66, '526', '14', 'AVAILABLE', '2026-05-19 16:52:18'),
-(67, '526', '15', 'AVAILABLE', '2026-05-19 16:52:18'),
-(68, '526', '16', 'AVAILABLE', '2026-05-19 16:52:18'),
-(69, '526', '17', 'AVAILABLE', '2026-05-19 16:52:18'),
-(70, '526', '18', 'AVAILABLE', '2026-05-19 16:52:18'),
-(71, '526', '19', 'AVAILABLE', '2026-05-19 16:52:18'),
-(72, '526', '20', 'AVAILABLE', '2026-05-19 16:52:18'),
-(73, '526', '21', 'AVAILABLE', '2026-05-19 16:52:18'),
-(74, '526', '22', 'AVAILABLE', '2026-05-19 16:52:18'),
-(75, '526', '23', 'AVAILABLE', '2026-05-19 16:52:18'),
-(76, '526', '24', 'AVAILABLE', '2026-05-19 16:52:18'),
-(77, '526', '25', 'AVAILABLE', '2026-05-19 16:52:18'),
-(78, '526', '26', 'AVAILABLE', '2026-05-19 16:52:18'),
-(79, '526', '27', 'AVAILABLE', '2026-05-19 16:52:18'),
-(80, '526', '28', 'AVAILABLE', '2026-05-19 16:52:18'),
-(81, '526', '29', 'AVAILABLE', '2026-05-19 16:52:18'),
-(82, '526', '30', 'AVAILABLE', '2026-05-19 16:52:18'),
-(83, '524', '01', 'AVAILABLE', '2026-05-19 16:52:26'),
-(84, '524', '02', 'AVAILABLE', '2026-05-19 16:52:26'),
-(85, '524', '03', 'AVAILABLE', '2026-05-19 16:52:26'),
-(86, '524', '04', 'AVAILABLE', '2026-05-19 16:52:26'),
-(87, '524', '05', 'AVAILABLE', '2026-05-19 16:52:26'),
-(88, '524', '06', 'AVAILABLE', '2026-05-19 16:52:26'),
-(89, '524', '07', 'AVAILABLE', '2026-05-19 16:52:26'),
-(90, '524', '08', 'AVAILABLE', '2026-05-19 16:52:26'),
-(91, '524', '09', 'AVAILABLE', '2026-05-19 16:52:26'),
-(92, '524', '10', 'AVAILABLE', '2026-05-19 16:52:26'),
-(93, '524', '11', 'AVAILABLE', '2026-05-19 16:52:26'),
-(94, '524', '12', 'AVAILABLE', '2026-05-19 16:52:26'),
-(95, '524', '13', 'AVAILABLE', '2026-05-19 16:52:26'),
-(96, '524', '14', 'AVAILABLE', '2026-05-19 16:52:26'),
-(97, '524', '15', 'AVAILABLE', '2026-05-19 16:52:26'),
-(98, '524', '16', 'AVAILABLE', '2026-05-19 16:52:26'),
-(99, '524', '17', 'AVAILABLE', '2026-05-19 16:52:26'),
-(100, '524', '18', 'AVAILABLE', '2026-05-19 16:52:26'),
-(101, '524', '19', 'AVAILABLE', '2026-05-19 16:52:26'),
-(102, '524', '20', 'AVAILABLE', '2026-05-19 16:52:26');
+(1, '524', '01', 'MAINTENANCE', '2026-05-25 16:25:05'),
+(2, '524', '02', 'AVAILABLE', '2026-05-25 16:25:05'),
+(3, '524', '03', 'AVAILABLE', '2026-05-25 16:25:05'),
+(4, '524', '04', 'AVAILABLE', '2026-05-25 16:25:05'),
+(5, '524', '05', 'MAINTENANCE', '2026-05-25 16:25:05'),
+(6, '524', '06', 'AVAILABLE', '2026-05-25 16:25:05'),
+(7, '524', '07', 'AVAILABLE', '2026-05-25 16:25:05'),
+(8, '524', '08', 'AVAILABLE', '2026-05-25 16:25:05'),
+(9, '524', '09', 'AVAILABLE', '2026-05-25 16:25:05'),
+(10, '524', '10', 'AVAILABLE', '2026-05-25 16:25:05'),
+(11, '524', '11', 'AVAILABLE', '2026-05-25 16:25:05'),
+(12, '524', '12', 'AVAILABLE', '2026-05-25 16:25:05'),
+(13, '524', '13', 'AVAILABLE', '2026-05-25 16:25:05'),
+(14, '524', '14', 'AVAILABLE', '2026-05-25 16:25:05'),
+(15, '524', '15', 'AVAILABLE', '2026-05-25 16:25:05'),
+(16, '524', '16', 'AVAILABLE', '2026-05-25 16:25:05'),
+(17, '524', '17', 'AVAILABLE', '2026-05-25 16:25:05'),
+(18, '524', '18', 'AVAILABLE', '2026-05-25 16:25:05'),
+(19, '524', '19', 'AVAILABLE', '2026-05-25 16:25:05'),
+(20, '524', '20', 'AVAILABLE', '2026-05-25 16:25:05'),
+(21, '524', '21', 'AVAILABLE', '2026-05-25 16:25:05'),
+(22, '524', '22', 'AVAILABLE', '2026-05-25 16:25:05'),
+(23, '524', '23', 'AVAILABLE', '2026-05-25 16:25:05'),
+(24, '524', '24', 'AVAILABLE', '2026-05-25 16:25:05'),
+(25, '524', '25', 'AVAILABLE', '2026-05-25 16:25:05'),
+(26, '524', '26', 'AVAILABLE', '2026-05-25 16:25:05'),
+(27, '524', '27', 'AVAILABLE', '2026-05-25 16:25:05'),
+(28, '524', '28', 'AVAILABLE', '2026-05-25 16:25:05'),
+(29, '524', '29', 'AVAILABLE', '2026-05-25 16:25:05'),
+(30, '524', '30', 'AVAILABLE', '2026-05-25 16:25:05'),
+(31, '528', '01', 'AVAILABLE', '2026-05-25 16:25:17'),
+(32, '528', '02', 'AVAILABLE', '2026-05-25 16:25:17'),
+(33, '528', '03', 'AVAILABLE', '2026-05-25 16:25:17'),
+(34, '528', '04', 'AVAILABLE', '2026-05-25 16:25:17'),
+(35, '528', '05', 'AVAILABLE', '2026-05-25 16:25:17'),
+(36, '528', '06', 'AVAILABLE', '2026-05-25 16:25:17'),
+(37, '528', '07', 'AVAILABLE', '2026-05-25 16:25:17'),
+(38, '528', '08', 'AVAILABLE', '2026-05-25 16:25:17'),
+(39, '528', '09', 'AVAILABLE', '2026-05-25 16:25:17'),
+(40, '528', '10', 'AVAILABLE', '2026-05-25 16:25:17'),
+(41, '528', '11', 'AVAILABLE', '2026-05-25 16:25:17'),
+(42, '528', '12', 'AVAILABLE', '2026-05-25 16:25:17'),
+(43, '528', '13', 'AVAILABLE', '2026-05-25 16:25:17'),
+(44, '528', '14', 'AVAILABLE', '2026-05-25 16:25:17'),
+(45, '528', '15', 'AVAILABLE', '2026-05-25 16:25:17'),
+(46, '528', '16', 'AVAILABLE', '2026-05-25 16:25:17'),
+(47, '528', '17', 'AVAILABLE', '2026-05-25 16:25:17'),
+(48, '528', '18', 'AVAILABLE', '2026-05-25 16:25:17'),
+(49, '528', '19', 'AVAILABLE', '2026-05-25 16:25:17'),
+(50, '528', '20', 'AVAILABLE', '2026-05-25 16:25:17'),
+(51, '528', '21', 'AVAILABLE', '2026-05-25 16:25:17'),
+(52, '528', '22', 'AVAILABLE', '2026-05-25 16:25:17'),
+(53, '528', '23', 'AVAILABLE', '2026-05-25 16:25:17'),
+(54, '528', '24', 'AVAILABLE', '2026-05-25 16:25:17'),
+(55, '528', '25', 'AVAILABLE', '2026-05-25 16:25:17'),
+(56, '528', '26', 'AVAILABLE', '2026-05-25 16:25:17'),
+(57, '528', '27', 'AVAILABLE', '2026-05-25 16:25:17'),
+(58, '528', '28', 'AVAILABLE', '2026-05-25 16:25:17'),
+(59, '528', '29', 'AVAILABLE', '2026-05-25 16:25:17'),
+(60, '528', '30', 'AVAILABLE', '2026-05-25 16:25:17'),
+(91, '526', '01', 'AVAILABLE', '2026-05-25 16:25:32'),
+(92, '526', '02', 'AVAILABLE', '2026-05-25 16:25:32'),
+(93, '526', '03', 'AVAILABLE', '2026-05-25 16:25:32'),
+(94, '526', '04', 'AVAILABLE', '2026-05-25 16:25:32'),
+(95, '526', '05', 'AVAILABLE', '2026-05-25 16:25:32'),
+(96, '526', '06', 'AVAILABLE', '2026-05-25 16:25:32'),
+(97, '526', '07', 'AVAILABLE', '2026-05-25 16:25:32'),
+(98, '526', '08', 'AVAILABLE', '2026-05-25 16:25:32'),
+(99, '526', '09', 'AVAILABLE', '2026-05-25 16:25:32'),
+(100, '526', '10', 'AVAILABLE', '2026-05-25 16:25:32'),
+(101, '526', '11', 'AVAILABLE', '2026-05-25 16:25:32'),
+(102, '526', '12', 'AVAILABLE', '2026-05-25 16:25:32'),
+(103, '526', '13', 'AVAILABLE', '2026-05-25 16:25:32'),
+(104, '526', '14', 'AVAILABLE', '2026-05-25 16:25:32'),
+(105, '526', '15', 'AVAILABLE', '2026-05-25 16:25:32'),
+(106, '526', '16', 'AVAILABLE', '2026-05-25 16:25:32'),
+(107, '526', '17', 'AVAILABLE', '2026-05-25 16:25:32'),
+(108, '526', '18', 'AVAILABLE', '2026-05-25 16:25:32'),
+(109, '526', '19', 'AVAILABLE', '2026-05-25 16:25:32'),
+(110, '526', '20', 'AVAILABLE', '2026-05-25 16:25:32'),
+(111, '526', '21', 'AVAILABLE', '2026-05-25 16:25:32'),
+(112, '526', '22', 'AVAILABLE', '2026-05-25 16:25:32'),
+(113, '526', '23', 'AVAILABLE', '2026-05-25 16:25:32'),
+(114, '526', '24', 'AVAILABLE', '2026-05-25 16:25:32'),
+(115, '526', '25', 'AVAILABLE', '2026-05-25 16:25:32'),
+(116, '526', '26', 'AVAILABLE', '2026-05-25 16:25:32'),
+(117, '526', '27', 'AVAILABLE', '2026-05-25 16:25:32'),
+(118, '526', '28', 'AVAILABLE', '2026-05-25 16:25:32'),
+(119, '526', '29', 'AVAILABLE', '2026-05-25 16:25:32'),
+(120, '526', '30', 'AVAILABLE', '2026-05-25 16:25:32'),
+(121, '530', '01', 'AVAILABLE', '2026-05-25 16:25:45'),
+(122, '530', '02', 'AVAILABLE', '2026-05-25 16:25:45'),
+(123, '530', '03', 'AVAILABLE', '2026-05-25 16:25:45'),
+(124, '530', '04', 'AVAILABLE', '2026-05-25 16:25:45'),
+(125, '530', '05', 'AVAILABLE', '2026-05-25 16:25:45'),
+(126, '530', '06', 'AVAILABLE', '2026-05-25 16:25:45'),
+(127, '530', '07', 'AVAILABLE', '2026-05-25 16:25:45'),
+(128, '530', '08', 'AVAILABLE', '2026-05-25 16:25:45'),
+(129, '530', '09', 'AVAILABLE', '2026-05-25 16:25:45'),
+(130, '530', '10', 'AVAILABLE', '2026-05-25 16:25:45'),
+(131, '530', '11', 'AVAILABLE', '2026-05-25 16:25:45'),
+(132, '530', '12', 'AVAILABLE', '2026-05-25 16:25:45'),
+(133, '530', '13', 'AVAILABLE', '2026-05-25 16:25:45'),
+(134, '530', '14', 'AVAILABLE', '2026-05-25 16:25:45'),
+(135, '530', '15', 'AVAILABLE', '2026-05-25 16:25:45'),
+(136, '530', '16', 'AVAILABLE', '2026-05-25 16:25:45'),
+(137, '530', '17', 'AVAILABLE', '2026-05-25 16:25:45'),
+(138, '530', '18', 'AVAILABLE', '2026-05-25 16:25:45'),
+(139, '530', '19', 'AVAILABLE', '2026-05-25 16:25:45'),
+(140, '530', '20', 'AVAILABLE', '2026-05-25 16:25:45'),
+(141, '530', '21', 'AVAILABLE', '2026-05-25 16:25:45'),
+(142, '530', '22', 'AVAILABLE', '2026-05-25 16:25:45'),
+(143, '530', '23', 'AVAILABLE', '2026-05-25 16:25:45'),
+(144, '530', '24', 'AVAILABLE', '2026-05-25 16:25:45'),
+(145, '530', '25', 'AVAILABLE', '2026-05-25 16:25:45'),
+(146, '530', '26', 'AVAILABLE', '2026-05-25 16:25:45'),
+(147, '530', '27', 'AVAILABLE', '2026-05-25 16:25:45'),
+(148, '530', '28', 'AVAILABLE', '2026-05-25 16:25:45'),
+(149, '530', '29', 'AVAILABLE', '2026-05-25 16:25:45'),
+(150, '530', '30', 'AVAILABLE', '2026-05-25 16:25:45'),
+(151, '542', '01', 'AVAILABLE', '2026-05-25 16:25:54'),
+(152, '542', '02', 'AVAILABLE', '2026-05-25 16:25:54'),
+(153, '542', '03', 'AVAILABLE', '2026-05-25 16:25:54'),
+(154, '542', '04', 'AVAILABLE', '2026-05-25 16:25:54'),
+(155, '542', '05', 'AVAILABLE', '2026-05-25 16:25:54'),
+(156, '542', '06', 'AVAILABLE', '2026-05-25 16:25:54'),
+(157, '542', '07', 'AVAILABLE', '2026-05-25 16:25:54'),
+(158, '542', '08', 'AVAILABLE', '2026-05-25 16:25:54'),
+(159, '542', '09', 'AVAILABLE', '2026-05-25 16:25:54'),
+(160, '542', '10', 'AVAILABLE', '2026-05-25 16:25:54'),
+(161, '542', '11', 'AVAILABLE', '2026-05-25 16:25:54'),
+(162, '542', '12', 'AVAILABLE', '2026-05-25 16:25:54'),
+(163, '542', '13', 'AVAILABLE', '2026-05-25 16:25:54'),
+(164, '542', '14', 'AVAILABLE', '2026-05-25 16:25:54'),
+(165, '542', '15', 'AVAILABLE', '2026-05-25 16:25:54'),
+(166, '542', '16', 'AVAILABLE', '2026-05-25 16:25:54'),
+(167, '542', '17', 'AVAILABLE', '2026-05-25 16:25:54'),
+(168, '542', '18', 'AVAILABLE', '2026-05-25 16:25:54'),
+(169, '542', '19', 'AVAILABLE', '2026-05-25 16:25:54'),
+(170, '542', '20', 'AVAILABLE', '2026-05-25 16:25:54'),
+(171, '542', '21', 'AVAILABLE', '2026-05-25 16:25:54'),
+(172, '542', '22', 'AVAILABLE', '2026-05-25 16:25:54'),
+(173, '542', '23', 'AVAILABLE', '2026-05-25 16:25:54'),
+(174, '542', '24', 'AVAILABLE', '2026-05-25 16:25:54'),
+(175, '542', '25', 'AVAILABLE', '2026-05-25 16:25:54'),
+(176, '542', '26', 'AVAILABLE', '2026-05-25 16:25:54'),
+(177, '542', '27', 'AVAILABLE', '2026-05-25 16:25:54'),
+(178, '542', '28', 'AVAILABLE', '2026-05-25 16:25:54'),
+(179, '542', '29', 'AVAILABLE', '2026-05-25 16:25:54'),
+(180, '542', '30', 'AVAILABLE', '2026-05-25 16:25:54'),
+(181, '544', '01', 'AVAILABLE', '2026-05-25 16:26:02'),
+(182, '544', '02', 'AVAILABLE', '2026-05-25 16:26:02'),
+(183, '544', '03', 'AVAILABLE', '2026-05-25 16:26:02'),
+(184, '544', '04', 'AVAILABLE', '2026-05-25 16:26:02'),
+(185, '544', '05', 'AVAILABLE', '2026-05-25 16:26:02'),
+(186, '544', '06', 'AVAILABLE', '2026-05-25 16:26:02'),
+(187, '544', '07', 'AVAILABLE', '2026-05-25 16:26:02'),
+(188, '544', '08', 'AVAILABLE', '2026-05-25 16:26:02'),
+(189, '544', '09', 'AVAILABLE', '2026-05-25 16:26:02'),
+(190, '544', '10', 'AVAILABLE', '2026-05-25 16:26:02'),
+(191, '544', '11', 'AVAILABLE', '2026-05-25 16:26:02'),
+(192, '544', '12', 'AVAILABLE', '2026-05-25 16:26:02'),
+(193, '544', '13', 'AVAILABLE', '2026-05-25 16:26:02'),
+(194, '544', '14', 'AVAILABLE', '2026-05-25 16:26:02'),
+(195, '544', '15', 'AVAILABLE', '2026-05-25 16:26:02'),
+(196, '544', '16', 'AVAILABLE', '2026-05-25 16:26:02'),
+(197, '544', '17', 'AVAILABLE', '2026-05-25 16:26:02'),
+(198, '544', '18', 'AVAILABLE', '2026-05-25 16:26:02'),
+(199, '544', '19', 'AVAILABLE', '2026-05-25 16:26:02'),
+(200, '544', '20', 'AVAILABLE', '2026-05-25 16:26:02'),
+(201, '544', '21', 'AVAILABLE', '2026-05-25 16:26:02'),
+(202, '544', '22', 'AVAILABLE', '2026-05-25 16:26:02'),
+(203, '544', '23', 'AVAILABLE', '2026-05-25 16:26:02'),
+(204, '544', '24', 'AVAILABLE', '2026-05-25 16:26:02'),
+(205, '544', '25', 'AVAILABLE', '2026-05-25 16:26:02'),
+(206, '544', '26', 'AVAILABLE', '2026-05-25 16:26:02'),
+(207, '544', '27', 'AVAILABLE', '2026-05-25 16:26:02'),
+(208, '544', '28', 'AVAILABLE', '2026-05-25 16:26:02'),
+(209, '544', '29', 'AVAILABLE', '2026-05-25 16:26:02'),
+(210, '544', '30', 'AVAILABLE', '2026-05-25 16:26:02');
 
 -- --------------------------------------------------------
 
@@ -231,10 +336,14 @@ CREATE TABLE `notifications` (
 --
 
 INSERT INTO `notifications` (`id`, `user_id`, `type`, `message`, `icon`, `is_read`, `last_viewed`, `created_at`) VALUES
-(1, 23798606, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-20 00:55:31'),
-(2, 23798606, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-20 01:14:31'),
-(3, 123321, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-20 01:24:59'),
-(4, 23798606, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-20 01:28:18');
+(1, 2354321, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-25 16:31:41'),
+(2, 2312345, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-25 16:31:44'),
+(3, 123321, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-25 16:42:09'),
+(4, 2312345, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-25 16:42:11'),
+(5, 2312345, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-25 17:05:22'),
+(6, 23798606, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-25 17:05:25'),
+(7, 23798606, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-25 17:05:51'),
+(8, 23798606, 'sit_in_logout', 'Your sit-in session has been logged out', '🚪', 0, NULL, '2026-05-25 17:49:35');
 
 -- --------------------------------------------------------
 
@@ -282,7 +391,18 @@ INSERT INTO `sit_ins` (`sit_id`, `student_id`, `purpose`, `lab`, `lab_number`, `
 (14, 23798606, 'Java Programming', '525', '', '12', NULL, NULL, NULL, 'COMPLETED', '2026-05-20 00:53:53', '2026-05-20 00:53:53', NULL, '2026-05-20 00:55:31', '2026-05-20 00:53:53', 1),
 (15, 23798606, 'Java Programming', '525', '', '11', NULL, NULL, NULL, 'COMPLETED', '2026-05-20 00:58:27', '2026-05-20 00:58:27', '2026-05-20 01:14:31', '2026-05-20 01:14:31', '2026-05-20 00:58:27', 0),
 (16, 123321, 'C Programming', '526', '', '14', NULL, NULL, NULL, 'COMPLETED', '2026-05-20 00:59:01', '2026-05-20 00:59:01', '2026-05-20 01:24:59', '2026-05-20 01:24:59', '2026-05-20 00:59:01', 1),
-(17, 23798606, 'Java Programming', '526', '', '10', NULL, NULL, NULL, 'COMPLETED', '2026-05-20 01:25:12', '2026-05-20 01:25:12', '2026-05-20 01:28:18', '2026-05-20 01:28:18', '2026-05-20 01:25:12', 1);
+(17, 23798606, 'Java Programming', '526', '', '10', NULL, NULL, NULL, 'COMPLETED', '2026-05-20 01:25:12', '2026-05-20 01:25:12', '2026-05-20 01:28:18', '2026-05-20 01:28:18', '2026-05-20 01:25:12', 1),
+(18, 2312345, 'Java Programming', '530', '530', '09', '2026-05-25', '21:30:00', '', 'COMPLETED', '2026-05-25 16:31:55', '2026-05-25 16:31:55', '2026-05-25 16:42:11', '2026-05-25 16:42:11', '2026-05-25 16:28:58', 1),
+(19, 2312345, 'Java Programming', '542', '542', '07', '2026-05-25', '21:31:00', '', 'COMPLETED', '2026-05-25 16:30:54', '2026-05-25 16:30:54', '2026-05-25 16:31:44', '2026-05-25 16:31:44', '2026-05-25 16:29:20', 1),
+(20, 2354321, 'C Programming', '544', '544', '02', '2026-05-26', '16:30:00', '', 'CANCELLED', NULL, NULL, NULL, NULL, '2026-05-25 16:29:47', 0),
+(21, 2354321, 'Java Programming', '530', '530', '10', '2026-05-25', '17:29:00', '', 'COMPLETED', '2026-05-25 16:30:50', '2026-05-25 16:30:50', '2026-05-25 16:31:41', '2026-05-25 16:31:41', '2026-05-25 16:30:04', 1),
+(22, 123321, 'Java Programming', '530', '', '12', NULL, NULL, NULL, 'COMPLETED', '2026-05-25 16:32:33', '2026-05-25 16:32:33', '2026-05-25 16:42:09', '2026-05-25 16:42:09', '2026-05-25 16:32:33', 1),
+(23, 23798606, 'Java Programming', '530', '', '12', NULL, NULL, NULL, 'COMPLETED', '2026-05-25 17:01:50', '2026-05-25 17:01:50', '2026-05-25 17:05:25', '2026-05-25 17:05:25', '2026-05-25 17:01:50', 1),
+(24, 2312345, 'Java Programming', '542', '', '11', NULL, NULL, NULL, 'COMPLETED', '2026-05-25 17:02:09', '2026-05-25 17:02:09', '2026-05-25 17:05:22', '2026-05-25 17:05:22', '2026-05-25 17:02:09', 1),
+(25, 23798606, 'Python Project', '528', '', '13', NULL, NULL, NULL, 'COMPLETED', '2026-05-25 17:05:45', '2026-05-25 17:05:45', '2026-05-25 17:05:51', '2026-05-25 17:05:51', '2026-05-25 17:05:45', 1),
+(26, 23798606, 'Python Project', '544', '', '27', NULL, NULL, NULL, 'ACTIVE', '2026-05-25 17:06:10', '2026-05-25 17:06:10', NULL, NULL, '2026-05-25 17:06:10', 0),
+(27, 2312345, 'Research', '528', '', '14', NULL, NULL, NULL, 'ACTIVE', '2026-05-25 17:06:20', '2026-05-25 17:06:20', NULL, NULL, '2026-05-25 17:06:20', 0),
+(28, 23798606, 'Capstone Project', '526', '526', '06', '2026-05-25', '18:46:00', '', 'COMPLETED', '2026-05-25 17:49:27', '2026-05-25 17:49:27', '2026-05-25 17:49:35', '2026-05-25 17:49:35', '2026-05-25 17:49:14', 1);
 
 -- --------------------------------------------------------
 
@@ -299,6 +419,26 @@ CREATE TABLE `software_availability` (
   `description` text DEFAULT NULL,
   `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `software_availability`
+--
+
+INSERT INTO `software_availability` (`id`, `lab_number`, `software_name`, `version`, `category`, `description`, `created_at`) VALUES
+(1, '526', 'Git', '2.54.0', 'Version Control', 'Distributed version control system to track changes in source code.', '2026-05-25 16:34:53'),
+(2, '524', 'Visual Studio', '2022 (v17.x)', 'IDE', 'Comprehensive Integrated Development Environment for enterprise software.VS CodeCode Editor1.117.xLightweight, extensible code editor for streamlined development.MySQLDatabase8.4 (LTS)Open-source relational database management system.XAMPPServer Environment8.2.x / 8.3.xLocal server stack containing Apache, MariaDB, and PHP.PythonProgramming Language3.13.xGeneral-purpose, high-level programming language.Notepad++Text Editor8.6.xFeature-rich, lightweight source code and text editor.', '2026-05-25 16:35:45'),
+(3, '524', 'VS Code', '1.117.x', 'Code Editor', 'Lightweight, extensible code editor for streamlined development.', '2026-05-25 16:39:34'),
+(4, '526', 'VS Code', '1.117.x', 'Code Editor', 'Lightweight, extensible code editor for streamlined development.', '2026-05-25 16:39:34'),
+(5, '528', 'VS Code', '1.117.x', 'Code Editor', 'Lightweight, extensible code editor for streamlined development.', '2026-05-25 16:39:34'),
+(6, '530', 'VS Code', '1.117.x', 'Code Editor', 'Lightweight, extensible code editor for streamlined development.', '2026-05-25 16:39:34'),
+(7, '542', 'VS Code', '1.117.x', 'Code Editor', 'Lightweight, extensible code editor for streamlined development.', '2026-05-25 16:39:34'),
+(8, '544', 'VS Code', '1.117.x', 'Code Editor', 'Lightweight, extensible code editor for streamlined development.', '2026-05-25 16:39:34'),
+(9, '524', 'MySQL', '8.4 (LTS)', 'Database', 'Open-source relational database management system.', '2026-05-25 16:40:14'),
+(10, '526', 'MySQL', '8.4 (LTS)', 'Database', 'Open-source relational database management system.', '2026-05-25 16:40:14'),
+(11, '528', 'MySQL', '8.4 (LTS)', 'Database', 'Open-source relational database management system.', '2026-05-25 16:40:14'),
+(12, '530', 'MySQL', '8.4 (LTS)', 'Database', 'Open-source relational database management system.', '2026-05-25 16:40:14'),
+(13, '542', 'MySQL', '8.4 (LTS)', 'Database', 'Open-source relational database management system.', '2026-05-25 16:40:14'),
+(14, '544', 'MySQL', '8.4 (LTS)', 'Database', 'Open-source relational database management system.', '2026-05-25 16:40:14');
 
 -- --------------------------------------------------------
 
@@ -328,8 +468,10 @@ CREATE TABLE `students` (
 --
 
 INSERT INTO `students` (`id`, `id_number`, `last_name`, `first_name`, `middle_name`, `student_password`, `course`, `course_level`, `email`, `address`, `profile_image`, `session`, `remaining_sessions`, `points`) VALUES
-(123321, '123321', 'Ocarol', 'Leandro', NULL, '$2y$10$jo/5BNBYeVJh00P6tSzZOuQOb1MjyOvmdMnRx/1Dera.4A51MQ5ji', 'BSIT', 3, '', '', 'IMG_Default.jpg', 30, 30, 1),
-(23798606, '', 'Ocarol', 'Dwen', 'Cabalda', '$2y$10$hPMpSW2uG8xLSR/D60ALFOo0dE3Uv2UXr4dWb6PrneeTdzHdq2zSy', 'BSCS', 4, 'ocaroleandro@gmail.com', 'Pasil, Cebu City', 'IMG_23798606.jpg', 30, 30, 2);
+(123321, '123321', 'Ocarol', 'Leandro', NULL, '$2y$10$jo/5BNBYeVJh00P6tSzZOuQOb1MjyOvmdMnRx/1Dera.4A51MQ5ji', 'BSIT', 3, '', '', 'IMG_Default.jpg', 30, 30, 2),
+(2312345, '2312345', 'Aranda', 'June', 'Arnel', '$2y$10$dj3/kvKzMIC2aAeYJgSF4O76Ms5yllJTlRWimcwv/Gk.3I685k4Lm', 'BSCS', 3, 'june@gmail.com', 'Labangon,Cebu City', 'IMG_Default.jpg', 30, 30, 0),
+(2354321, '2354321', 'Virgil', 'Mark', 'Jake', '$2y$10$yhq8MZ14bYDbrBIK7kPWNuvqIgBgQz.yyPqw7WmwFzKeQw0C4fVYW', 'BSIT', 3, 'mark@gmail.com', 'Guadalupe,Cebu City', 'IMG_Default.jpg', 30, 30, 1),
+(23798606, '', 'Ocarol', 'Dwen', 'Cabalda', '$2y$10$hPMpSW2uG8xLSR/D60ALFOo0dE3Uv2UXr4dWb6PrneeTdzHdq2zSy', 'BSCS', 4, 'ocaroleandro@gmail.com', 'Pasil, Cebu City', 'IMG_23798606.jpg', 30, 29, 2);
 
 --
 -- Indexes for dumped tables
@@ -418,37 +560,37 @@ ALTER TABLE `announcements`
 -- AUTO_INCREMENT for table `feedback`
 --
 ALTER TABLE `feedback`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `labs`
 --
 ALTER TABLE `labs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `lab_pcs`
 --
 ALTER TABLE `lab_pcs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=103;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=213;
 
 --
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `sit_ins`
 --
 ALTER TABLE `sit_ins`
-  MODIFY `sit_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `sit_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT for table `software_availability`
 --
 ALTER TABLE `software_availability`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- Constraints for dumped tables
