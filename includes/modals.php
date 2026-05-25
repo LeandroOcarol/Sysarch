@@ -16,11 +16,15 @@
             </div>
             <div class="modal-field">
                 <label class="modal-label">Purpose</label>
-                <select id="purpose" class="modal-select">
-                    <option value="">-- Select --</option>
-                    <option value="C Programming">C Programming</option>
-                    <option value="Java Programming">Java Programming</option>
-                </select>
+                <input id="purpose" class="modal-input" list="purpose_list_modal" placeholder="Select or type purpose" required>
+                <datalist id="purpose_list_modal">
+                    <option value="C Programming"></option>
+                    <option value="Java Programming"></option>
+                    <option value="Research"></option>
+                    <option value="Project Work"></option>
+                    <option value="Assignments"></option>
+                    <option value="Others"></option>
+                </datalist>
             </div>
             <div class="modal-field">
                 <label class="modal-label">Lab</label>
@@ -946,7 +950,7 @@ function loadLabsForSoftware() {
         .then(r => r.json())
         .then(data => {
             const sel = document.getElementById('software_lab_select');
-            sel.innerHTML = '<option value="">Select lab</option>';
+            sel.innerHTML = '<option value="">Select lab</option><option value="ALL_LABS" style="font-weight: bold; background-color: rgba(139, 92, 246, 0.2);">✓ All Labs</option>';
             if (data.success && data.labs) {
                 data.labs.forEach(l => {
                     const o = document.createElement('option'); o.value = l.lab_number; o.textContent = l.lab_number; sel.appendChild(o);
@@ -974,7 +978,14 @@ function submitSoftwareForm() {
         .then(r => r.json())
         .then(data => {
             alert(data.message || 'Saved');
-            if (data.success) loadSoftwareList(lab);
+            if (data.success) {
+                if (lab === 'ALL_LABS') {
+                    closeSoftwareModal();
+                    loadSoftwareList('');
+                } else {
+                    loadSoftwareList(lab);
+                }
+            }
         });
 }
 
@@ -991,12 +1002,41 @@ function loadSoftwareList(labNumber) {
                 row.style.display = 'flex';
                 row.style.justifyContent = 'space-between';
                 row.style.alignItems = 'center';
-                row.style.padding = '6px 0';
+                   row.style.padding = '10px';
+                   row.style.marginBottom = '8px';
+                   row.style.background = 'rgba(255, 255, 255, 0.04)';
+                   row.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+                   row.style.borderRadius = '12px';
+                   row.style.transition = 'all 0.2s ease';
+                   row.onmouseover = () => {
+                       row.style.background = 'rgba(255, 255, 255, 0.08)';
+                       row.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                   };
+                   row.onmouseout = () => {
+                       row.style.background = 'rgba(255, 255, 255, 0.04)';
+                       row.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                   };
                 const left = document.createElement('div');
-                left.innerHTML = `<strong>${s.software_name}</strong><div style="font-size:12px;color:#999;">v${s.version||''} • ${s.category||''}</div>`;
+                   left.innerHTML = `<strong style="color: #f8f8ff; font-size: 15px;">${s.software_name}</strong><div style="font-size:12px;color:rgba(248, 248, 255, 0.6); margin-top: 4px;">v${s.version||'N/A'} • ${s.category||'General'}</div>`;
                 const del = document.createElement('button');
-                del.className = 'btn-delete';
-                del.textContent = 'Delete';
+                   del.textContent = '✕ Delete';
+                   del.style.background = 'rgba(220, 38, 38, 0.2)';
+                   del.style.color = '#ff6b6b';
+                   del.style.border = '1px solid rgba(220, 38, 38, 0.4)';
+                   del.style.padding = '6px 12px';
+                   del.style.borderRadius = '8px';
+                   del.style.fontSize = '12px';
+                   del.style.fontWeight = '600';
+                   del.style.cursor = 'pointer';
+                   del.style.transition = 'all 0.2s ease';
+                   del.onmouseover = () => {
+                       del.style.background = 'rgba(220, 38, 38, 0.4)';
+                       del.style.borderColor = 'rgba(220, 38, 38, 0.6)';
+                   };
+                   del.onmouseout = () => {
+                       del.style.background = 'rgba(220, 38, 38, 0.2)';
+                       del.style.borderColor = 'rgba(220, 38, 38, 0.4)';
+                   };
                 del.onclick = () => {
                     if (!confirm('Delete this software?')) return;
                     const fd = new FormData(); fd.append('action','delete_software'); fd.append('software_id', s.id);

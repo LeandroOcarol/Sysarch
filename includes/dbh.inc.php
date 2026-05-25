@@ -1,6 +1,6 @@
 <?php
 
-$db = "mysql:host=127.0.0.1;port=3307;dbname=monitoring_system";
+$db = "mysql:host=localhost;dbname=monitoring_system";
 $dbusername = "root";
 $dbpassword = ""; // set this to your MySQL password if root is password-protected
 

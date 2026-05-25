@@ -71,18 +71,61 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['action'])) {
         }
         
         try {
-            $stmt = $pdo->prepare("
-                INSERT INTO software_availability (lab_number, software_name, version, category, description)
-                VALUES (?, ?, ?, ?, ?)
-            ");
-            $stmt->execute([$lab_number, $software_name, $version, $category, $description]);
-            
-            echo json_encode(["success" => true, "message" => "Software added successfully"]);
+            // Handle "ALL_LABS" option
+            if ($lab_number === 'ALL_LABS') {
+                // Get all labs
+                $labs_stmt = $pdo->query("SELECT lab_number FROM labs ORDER BY lab_number");
+                $labs = $labs_stmt->fetchAll(PDO::FETCH_COLUMN);
+                
+                if (empty($labs)) {
+                    echo json_encode(["success" => false, "message" => "No labs found in system"]);
+                    exit();
+                }
+                
+                // Insert software for each lab
+                $stmt = $pdo->prepare("
+                    INSERT INTO software_availability (lab_number, software_name, version, category, description)
+                    VALUES (?, ?, ?, ?, ?)
+                ");
+                
+                $added_count = 0;
+                $skipped_count = 0;
+                
+                foreach ($labs as $lab) {
+                    try {
+                        $stmt->execute([$lab, $software_name, $version, $category, $description]);
+                        $added_count++;
+                    } catch (PDOException $e) {
+                        // Skip if duplicate already exists
+                        if (strpos($e->getMessage(), 'Duplicate') !== false) {
+                            $skipped_count++;
+                        } else {
+                            throw $e;
+                        }
+                    }
+                }
+                
+                $message = "Software added to $added_count labs";
+                if ($skipped_count > 0) {
+                    $message .= " (" . $skipped_count . " labs already had this software)";
+                }
+                echo json_encode(["success" => true, "message" => $message]);
+            } else {
+                // Add to single lab
+                $stmt = $pdo->prepare("
+                    INSERT INTO software_availability (lab_number, software_name, version, category, description)
+                    VALUES (?, ?, ?, ?, ?)
+                ");
+                $stmt->execute([$lab_number, $software_name, $version, $category, $description]);
+                
+                echo json_encode(["success" => true, "message" => "Software added successfully"]);
+            }
         } catch (PDOException $e) {
+            error_log("Software Handler Error: " . $e->getMessage());
             if (strpos($e->getMessage(), 'Duplicate') !== false) {
                 echo json_encode(["success" => false, "message" => "Software already exists for this lab"]);
             } else {
-                echo json_encode(["success" => false, "message" => "Error adding software"]);
+                echo json_encode(["success" => false, "message" => "Error adding software: " . $e->getMessage()]);
             }
         }
         exit();

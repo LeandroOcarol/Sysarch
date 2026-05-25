@@ -56,13 +56,15 @@ $reservations = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <form id="reservationForm">
                     <div class="field-group">
                         <label for="purpose">Purpose</label>
-                        <select id="purpose" name="purpose" class="modal-select" required>
-                            <option value="">Select purpose</option>
-                            <option value="C Programming">C Programming</option>
-                            <option value="Java Programming">Java Programming</option>
-                            <option value="Research">Research</option>
-                            <option value="Project Work">Project Work</option>
-                        </select>
+                        <input id="purpose" name="purpose" class="modal-input" list="purpose_list_reservation" placeholder="Select or type purpose" required>
+                        <datalist id="purpose_list_reservation">
+                            <option value="C Programming"></option>
+                            <option value="Java Programming"></option>
+                            <option value="Research"></option>
+                            <option value="Project Work"></option>
+                            <option value="Assignments"></option>
+                            <option value="Others"></option>
+                        </datalist>
                     </div>
                     <div class="field-group">
                         <label for="lab_number">Lab</label>
